@@ -2,13 +2,17 @@ package aula.tareas.repository;
 
 import aula.tareas.modelo.Tarea;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
 
 /** CRUD compartido por los formatos de fichero, con lectura del fichero en cada operación. */
 abstract class RepositorioTareaFichero implements ITareaRepository {
     abstract List<Tarea> readAll();
     abstract void writeAll(List<Tarea> tareas);
+    private final AtomicLong secuencia = new AtomicLong();
 
     @Override
     public synchronized List<Tarea> findAll() {
@@ -30,16 +34,18 @@ abstract class RepositorioTareaFichero implements ITareaRepository {
 
     @Override
     public synchronized Tarea create(Tarea tarea) {
-        // TODO: Guardar la tarea nueva y devolverla con su identificador.
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        long id = secuencia.incrementAndGet();
+        Tarea nuevaTarea = new Tarea(id, tarea.nombre());
+        List<Tarea> tareas = findAll();
+        tareas.add(nuevaTarea);
+        writeAll(tareas);
+        return nuevaTarea;
     }
 
     @Override
     public synchronized Optional<Tarea> update(Tarea tarea) {
         // TODO: Actualizar una tarea existente.
         List<Tarea> tareas = findAll();
-        Optional<Tarea> result = findById(tarea.identificador());
-        if (result.isPresent()) {
             for (int i = 0; i < tareas.size(); i++) {
                 if (tareas.get(i).identificador().equals(tarea.identificador())) {
                     tareas.set(i, tarea);
@@ -47,8 +53,7 @@ abstract class RepositorioTareaFichero implements ITareaRepository {
                     return Optional.of(tarea);
                 }
             }
-        }
-        return result;
+        return Optional.of(tarea);
     }
 
     @Override

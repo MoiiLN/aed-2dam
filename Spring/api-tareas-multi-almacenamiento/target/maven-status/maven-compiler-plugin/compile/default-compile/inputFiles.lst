@@ -18,6 +18,7 @@
 /home/alumno/aed-2dam/Spring/api-tareas-multi-almacenamiento/src/main/java/aula/tareas/mapper/TareaMapperOrm.java
 /home/alumno/aed-2dam/Spring/api-tareas-multi-almacenamiento/src/main/java/aula/tareas/mapper/TareaMapperServicio.java
 /home/alumno/aed-2dam/Spring/api-tareas-multi-almacenamiento/src/main/java/aula/tareas/mapper/TareaMapperXml.java
+/home/alumno/aed-2dam/Spring/api-tareas-multi-almacenamiento/src/main/java/aula/tareas/mapper/TareaRowMapperJdbc.java
 /home/alumno/aed-2dam/Spring/api-tareas-multi-almacenamiento/src/main/java/aula/tareas/modelo/Tarea.java
 /home/alumno/aed-2dam/Spring/api-tareas-multi-almacenamiento/src/main/java/aula/tareas/repository/ITareaRepository.java
 /home/alumno/aed-2dam/Spring/api-tareas-multi-almacenamiento/src/main/java/aula/tareas/repository/ITareaRepositoryJpa.java

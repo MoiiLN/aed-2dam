@@ -65,11 +65,20 @@ public class TareaRepositoryXml extends RepositorioTareaFichero {
     List<Tarea> readAll() {
         // TODO: Leer el documento XML y recuperar sus tareas.
         List<Tarea> tareas = new ArrayList<>();
-        DocumentoXml data = mapper.readValue(path.toFile(), DocumentoXml.class);
-        for (TareaEntityXml tareaEntity : data.tareas) {
-            tareas.add(TareaMapperXml.toDomain(tareaEntity));
+        try {
+            if (!Files.exists(path) || Files.size(path) == 0) {
+                return tareas;
+            }
+            DocumentoXml data = mapper.readValue(path.toFile(), DocumentoXml.class);
+            if (data.getTareas() != null) {
+                for (TareaEntityXml tareaEntity : data.getTareas()) {
+                    tareas.add(TareaMapperXml.toDomain(tareaEntity));
+                }
+            }
+            return tareas;
+        } catch (IOException e) {
+            throw new RuntimeException("Error al leer el archivo XML", e);
         }
-        return tareas;
     }
 
     @Override

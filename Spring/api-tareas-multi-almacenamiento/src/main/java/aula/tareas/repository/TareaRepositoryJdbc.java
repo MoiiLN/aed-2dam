@@ -24,9 +24,11 @@ public class TareaRepositoryJdbc implements ITareaRepository {
     private final TareaRowMapperJdbc tareaRowMapperJdbc;
     private final TareaMapperJdbc tareaMapperJdbc;
 
+
+
     @Autowired
     public TareaRepositoryJdbc(JdbcTemplate jdbc, TareaRowMapperJdbc tareaRowMapperJdbc, TareaMapperJdbc tareaMapperJdbc) {
-        this(jdbc, "jdbc:sqlite:data/peliculas.sqlite3", tareaRowMapperJdbc, tareaMapperJdbc );
+        this(jdbc, "jdbc:sqlite:data/tareas.sqlite3", tareaRowMapperJdbc, tareaMapperJdbc );
     }
 
     public TareaRepositoryJdbc(JdbcTemplate jdbc, String jdbcUrl, TareaRowMapperJdbc tareaRowMapperJdbc, TareaMapperJdbc tareaMapperJdbc) {
@@ -63,7 +65,7 @@ public class TareaRepositoryJdbc implements ITareaRepository {
                 }
             }
         } catch (SQLException e) {
-            return List.of();
+            return new ArrayList<>();
         }
         return tareas;
     }
@@ -71,7 +73,7 @@ public class TareaRepositoryJdbc implements ITareaRepository {
     @Override
     public Optional<Tarea> findById(long id) {
         // TODO: Buscar una tarea por identificador.
-        String query = "SELECT titulo FROM tareas_jdbc WHERE id = ?";
+        String query = "SELECT id, titulo FROM tareas_jdbc WHERE id = ?";
         try (Connection c = DriverManager.getConnection(jdbcUrl);
              PreparedStatement ps = c.prepareStatement(query)) {
             ps.setLong(1, id);
@@ -90,15 +92,20 @@ public class TareaRepositoryJdbc implements ITareaRepository {
 
     @Override
     public Tarea create(Tarea tarea) {
-        // TODO: Guardar la tarea nueva y devolverla con su identificador.
-        String sql = "INSERT INTO tareas_jdbc (titulo) VALUES (?) ON CONFLICT(id) DO NOTHING";
+        String sql = "INSERT INTO tareas_jdbc (titulo) VALUES (?)";
         try (Connection c = DriverManager.getConnection(jdbcUrl);
-             PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setLong(1, tarea.identificador());
-            int result = ps.executeUpdate();
-            return tarea;
+             PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, tarea.nombre());
+            ps.executeUpdate();
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    long id = rs.getLong(1);
+                    return new Tarea(id, tarea.nombre());
+                }
+            }
+            return null;
         } catch (SQLException e) {
-            return null; //
+            return null;
         }
     }
 
@@ -108,7 +115,8 @@ public class TareaRepositoryJdbc implements ITareaRepository {
         String sql = "UPDATE tareas_jdbc SET titulo = ? WHERE id = ?";
         try (Connection c = DriverManager.getConnection(jdbcUrl);
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setLong(1, tarea.identificador());
+            ps.setString(1, tarea.nombre());
+            ps.setLong(2, tarea.identificador());
             ps.executeUpdate();
             return Optional.of(tarea);
         } catch (SQLException e) {

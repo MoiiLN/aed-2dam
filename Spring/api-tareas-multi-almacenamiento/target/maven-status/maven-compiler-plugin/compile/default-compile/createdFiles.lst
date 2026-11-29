@@ -12,6 +12,7 @@ aula/tareas/entity/TareaEntityJson.class
 aula/tareas/service/TareaServiceXml.class
 aula/tareas/repository/TareaRepositoryOrm.class
 aula/tareas/entity/TareaEntityCsv.class
+aula/tareas/mapper/TareaRowMapperJdbc.class
 aula/tareas/repository/TareaRepositoryCsv.class
 aula/tareas/service/ITareaService.class
 aula/tareas/controller/TareaControllerJdbc.class

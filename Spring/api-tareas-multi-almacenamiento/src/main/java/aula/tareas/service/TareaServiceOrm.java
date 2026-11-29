@@ -33,8 +33,12 @@ public class TareaServiceOrm implements ITareaService {
     @Override
     public Tarea crear(TareaRequest request) {
         // TODO: Convertir la petición a dominio y solicitar el alta.
-        Tarea tarea = TareaMapperServicio.toDomain(request);
-        return repository.create(tarea);
+        Optional<Tarea> result = (buscar(request.id()));
+        if (result.isEmpty()) {
+            Tarea tarea = TareaMapperServicio.toDomain(request);
+            return repository.create(tarea);
+        }
+        return null;
     }
 
     @Override

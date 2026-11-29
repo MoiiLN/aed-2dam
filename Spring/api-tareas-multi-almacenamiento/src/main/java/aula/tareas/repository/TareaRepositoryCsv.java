@@ -18,11 +18,13 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 @Qualifier("tareaRepositoryCsv")
 public class TareaRepositoryCsv implements ITareaRepository {
     private final Path path;
+    private final AtomicLong secuencia = new AtomicLong();
 
     public TareaRepositoryCsv() {
         this(Path.of("data", "tarea.csv"));
@@ -69,13 +71,12 @@ public class TareaRepositoryCsv implements ITareaRepository {
 
     @Override
     public synchronized Tarea create(Tarea tarea) {
+        long id = secuencia.incrementAndGet();
+        Tarea nuevaTarea = new Tarea(id, tarea.nombre());
         List<Tarea> tareas = findAll();
-        if (tareas.stream().anyMatch(p -> p.identificador().equals(tarea.identificador()))) {
-            throw new IllegalArgumentException("Id duplicado: " + tarea.identificador());
-        }
-        tareas.add(tarea);
+        tareas.add(nuevaTarea);
         saveAll(tareas);
-        return tarea;
+        return nuevaTarea;
     }
 
     @Override

@@ -3,6 +3,7 @@ package aula.tareas.entity;
 import jakarta.persistence.*;
 
 @Entity(name = "tareas_orm")
+@Table(name = "tareas_orm")
 public class TareaEntityOrm {
 
     @Id

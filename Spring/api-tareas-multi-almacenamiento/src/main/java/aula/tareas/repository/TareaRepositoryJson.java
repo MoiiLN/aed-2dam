@@ -14,12 +14,14 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 @Qualifier("tareaRepositoryJson")
 public class TareaRepositoryJson implements ITareaRepository {
     private final Path path;
     private final ObjectMapper mapper;
+    private final AtomicLong secuencia = new AtomicLong();
 
     public TareaRepositoryJson() {
         this(Path.of("data", "tarea.json"), new JsonMapper());
@@ -45,7 +47,7 @@ public class TareaRepositoryJson implements ITareaRepository {
             return new ArrayList<>(mapper.readValue(
                     path.toFile(), new TypeReference<List<Tarea>>() {}));
         } catch (IOException e) {
-            return List.of();
+            return new ArrayList<>();
         }
     }
 
@@ -56,13 +58,12 @@ public class TareaRepositoryJson implements ITareaRepository {
 
     @Override
     public synchronized Tarea create(Tarea tarea) {
-        List<Tarea> items = findAll();
-        if (items.stream().anyMatch(t -> t.identificador() .equals(tarea.identificador()))) {
-            throw new IllegalArgumentException("Id duplicado: " + tarea.identificador());
-        }
-        items.add(tarea);
-        saveAll(items);
-        return tarea;
+        long id = secuencia.incrementAndGet();
+        Tarea nuevaTarea = new Tarea(id, tarea.nombre());
+        List<Tarea> tareas = findAll();
+        tareas.add(nuevaTarea);
+        saveAll(tareas);
+        return nuevaTarea;
     }
 
     @Override

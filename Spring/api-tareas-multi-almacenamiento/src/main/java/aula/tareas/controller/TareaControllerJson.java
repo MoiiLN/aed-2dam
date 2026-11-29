@@ -45,7 +45,7 @@ public class TareaControllerJson {
             @ApiResponse(responseCode = "200", description = "Se obtiene la tarea."),
             @ApiResponse(responseCode = "404", description = "No existe la tareas que buscas.")
     })
-    public ResponseEntity<TareaResponse> buscar(long id) {
+    public ResponseEntity<TareaResponse> buscar(@PathVariable long id) {
         Optional<Tarea> result = servicio.buscar(id);
         if (result.isPresent()) {
             TareaResponse response = TareaMapperApi.toResponse(result.get());
@@ -59,7 +59,7 @@ public class TareaControllerJson {
             @ApiResponse(responseCode = "201", description = "Se ha creado la tarea correctamente."),
             @ApiResponse(responseCode = "400", description = "El título es inválido.")
     })
-    public ResponseEntity<TareaResponse> crear(TareaRequest request) {
+    public ResponseEntity<TareaResponse> crear(@RequestBody TareaRequest request) {
         // TODO: Exponer el alta, validar el cuerpo y componer la respuesta HTTP.
         Tarea tarea = servicio.crear(request);
         if (tarea != null) {
@@ -76,7 +76,7 @@ public class TareaControllerJson {
             @ApiResponse(responseCode = "400", description = "El título es inválido."),
             @ApiResponse(responseCode = "404", description = "La tarea no existe.")
     })
-    public ResponseEntity<TareaResponse> actualizar(long id, TareaRequest request) {
+    public ResponseEntity<TareaResponse> actualizar(@PathVariable long id, @RequestBody TareaRequest request) {
         // TODO: Exponer la actualización y validar la petición.
         Optional<Tarea> result = servicio.actualizar(id, request);
         if (result.isPresent()) {
@@ -88,10 +88,10 @@ public class TareaControllerJson {
     @DeleteMapping("/{id}")
     @Operation(summary = "Eliminar una tarea de fichero json.")
     @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "No tiene cuerpo."),
+            @ApiResponse(responseCode = "204", description = "Se ha eliminado correctamente."),
             @ApiResponse(responseCode = "404", description = "La tarea no existe.")
     })
-    public ResponseEntity<Void> eliminar(long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable long id) {
         // TODO: Exponer el borrado y comunicar el resultado.
         boolean deleted = servicio.eliminar(id);
         if (deleted) {

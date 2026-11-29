@@ -4,7 +4,7 @@ public class TareaEntityXml {
     private Long idTarea;
     private String nombreTarea;
 
-    // public TareaEntityXml() {}
+    public TareaEntityXml() {}
 
     public TareaEntityXml(Long idTarea) {
         this.idTarea = idTarea;

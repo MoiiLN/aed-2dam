@@ -2,7 +2,9 @@ package aula.tareas.mapper;
 
 import aula.tareas.entity.TareaEntityJdbc;
 import aula.tareas.modelo.Tarea;
+import org.springframework.stereotype.Component;
 
+@Component
 public final class TareaMapperJdbc {
     private TareaMapperJdbc() {}
 

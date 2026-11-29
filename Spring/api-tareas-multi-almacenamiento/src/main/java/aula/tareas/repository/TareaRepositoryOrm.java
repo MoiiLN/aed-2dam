@@ -42,22 +42,31 @@ public class TareaRepositoryOrm implements ITareaRepository {
 
     @Override
     public Tarea create(Tarea tarea) {
-        // TODO: Guardar la tarea nueva y devolverla con su identificador.
         TareaEntityOrm tareaOrm = TareaMapperOrm.toEntity(tarea);
-        TareaEntityOrm tareaCreted = jpa.save(tareaOrm);
-        return null;
-        //
+        TareaEntityOrm tareaGuardada = jpa.save(tareaOrm);
+        return TareaMapperOrm.toDomain(tareaGuardada);
     }
 
     @Override
     public Optional<Tarea> update(Tarea tarea) {
         // TODO: Actualizar una tarea existente.
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        Optional<Tarea> findTarea = findById(tarea.identificador());
+        if (findTarea.isPresent()) {
+            TareaEntityOrm tareaOrm = TareaMapperOrm.toEntity(tarea);
+            Tarea result = TareaMapperOrm.toDomain(jpa.save(tareaOrm));
+            return Optional.of(result);
+        }
+        return Optional.empty();
     }
 
     @Override
     public boolean delete(long id) {
         // TODO: Eliminar la tarea y comunicar si existía.
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        Optional<Tarea> findTarea = findById(id);
+        if (findTarea.isPresent()) {
+            jpa.deleteById(id);
+            return true;
+        }
+        return false;
     }
 }
