@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Actores - V2")
 @RestController
 @RequestMapping("/api/v2/actores")
-@Tag(name = "Actores Jpa - Escritura", description = "Operaciones CRUD de actores en la bdd con Jpa.")
 public class ActorV2Controller {
     private final ActorService servicio;
 
@@ -57,5 +56,5 @@ public class ActorV2Controller {
         Actor actor = servicio.crear(peticion.idActor(), datos);
         return ActorMapper.toApi(actor);
     }
-
+// jdbc y la proxima semana orm.
 }

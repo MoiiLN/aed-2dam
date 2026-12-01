@@ -6,9 +6,9 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service
+@Service("categoriaOrmService")
 @Transactional(readOnly = true)
-public class CategoriaService {
+public class CategoriaService implements ICategoriaService {
     private final ICategoriaRepository repositorio;
 
     public CategoriaService(ICategoriaRepository repositorio) {
@@ -21,5 +21,20 @@ public class CategoriaService {
 
     public Categoria obtener(Long idCategoria) {
         return repositorio.obtener(idCategoria);
+    }
+
+    @Override
+    public Categoria crear(Long idCategoria, String nombre) {
+        return null;
+    }
+
+    @Override
+    public Categoria editar(Long idCategoria, String nombre) {
+        return null;
+    }
+
+    @Override
+    public void eliminar(Long idCategoria) {
+
     }
 }

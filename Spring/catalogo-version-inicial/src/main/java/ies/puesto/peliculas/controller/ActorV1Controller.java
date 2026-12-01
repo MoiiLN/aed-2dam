@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Actores - V1")
 @RestController
 @RequestMapping("/api/v1/actores")
-@Tag(name = "Actores Jpa - Consultas", description = "Operaciones GET de actores en la bdd con Jpa.")
 public class ActorV1Controller {
     private final ActorService servicio;
 
