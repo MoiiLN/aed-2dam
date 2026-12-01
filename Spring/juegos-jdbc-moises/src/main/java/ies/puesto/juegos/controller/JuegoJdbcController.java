@@ -5,8 +5,11 @@ import ies.puesto.juegos.controller.api.JuegoResponse;
 import ies.puesto.juegos.controller.api.ResumenCategoriaResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import java.util.List;
 
+@RestController
 public class JuegoJdbcController {
 
     public List<JuegoResponse> listar() {

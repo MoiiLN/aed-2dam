@@ -3,10 +3,12 @@ package ies.puesto.juegos.repository;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.NuevoJuego;
 import ies.puesto.juegos.model.ResumenCategoria;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository("juegoJdbcRepository")
 public class JuegoJdbcRepository implements JuegoRepository {
     
     @Override

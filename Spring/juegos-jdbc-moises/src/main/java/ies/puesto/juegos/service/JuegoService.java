@@ -3,10 +3,12 @@ package ies.puesto.juegos.service;
 import ies.puesto.juegos.model.DatosJuego;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.ResumenCategoria;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service("juegoJdbcService")
 public class JuegoService implements IJuegoService {
   
 

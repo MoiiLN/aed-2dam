@@ -9,4 +9,31 @@ public  class Juego {
     private  int jugadoresMaximos;
     private  int minutosDePartida;
 
+    public long getIdentificador() {
+        return identificador;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getGenero() {
+        return genero;
+    }
+
+    public int getCosteEnCentimos() {
+        return costeEnCentimos;
+    }
+
+    public int getJugadoresMinimos() {
+        return jugadoresMinimos;
+    }
+
+    public int getJugadoresMaximos() {
+        return jugadoresMaximos;
+    }
+
+    public int getMinutosDePartida() {
+        return minutosDePartida;
+    }
 }
