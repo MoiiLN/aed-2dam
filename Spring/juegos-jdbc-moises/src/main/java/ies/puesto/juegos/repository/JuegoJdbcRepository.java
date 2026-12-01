@@ -3,6 +3,7 @@ package ies.puesto.juegos.repository;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.NuevoJuego;
 import ies.puesto.juegos.model.ResumenCategoria;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -10,7 +11,12 @@ import java.util.Optional;
 
 @Repository("juegoJdbcRepository")
 public class JuegoJdbcRepository implements JuegoRepository {
-    
+    private final JdbcTemplate jdbcTemplate;
+
+    public JuegoJdbcRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
     @Override
     public List<Juego> listar() {
         throw new UnsupportedOperationException("Pendiente de implementar");

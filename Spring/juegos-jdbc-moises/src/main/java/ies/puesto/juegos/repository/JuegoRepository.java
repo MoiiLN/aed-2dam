@@ -6,7 +6,7 @@ import ies.puesto.juegos.model.ResumenCategoria;
 import java.util.List;
 import java.util.Optional;
 
-public interface JuegoRepository {
+public interface JuegoRepository extends {
     List<Juego> listar();
     Optional<Juego> buscarPorId(long id);
     Juego crear(NuevoJuego juego);
