@@ -8,14 +8,15 @@ import ies.puesto.juegos.repository.entity.JuegoEntity;
 import org.springframework.jdbc.core.RowMapper;
 
 
-final class JuegoRowMapper implements RowMapper<JuegoEntity> {
-
-    public JuegoEntity mapRow(ResultSet rs)  {
-        throw new UnsupportedOperationException("Pendiente de implementar");
-    }
+final public class JuegoRowMapper implements RowMapper<JuegoEntity> {
 
     @Override
-    public JuegoEntity mapRow(ResultSet rs, int rowNum) throws SQLException {
-        return new JuegoEntity(rs.getLong("id"), rs.getString("nombre"), rs.getString("categoria"), rs.getInt("precio_centimos"), rs.getInt("min_jugadores"), rs.getInt("max_jugadores"), rs.getInt("duracion_minutos"));
+    public JuegoEntity mapRow(ResultSet rs, int rowNum) {
+        try {
+            return new JuegoEntity(rs.getLong("id"), rs.getString("nombre"), rs.getString("categoria"), rs.getInt("precio_centimos"), rs.getInt("min_jugadores"), rs.getInt("max_jugadores"), rs.getInt("duracion_minutos"));
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Error en JuegoRowMapper"); //
+        }
+
     }
 }

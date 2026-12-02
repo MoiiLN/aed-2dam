@@ -1,5 +1,7 @@
 package ies.puesto.juegos.repository;
 
+import ies.puesto.juegos.mapper.JuegoEntityMapper;
+import ies.puesto.juegos.mapper.JuegoRowMapper;
 import ies.puesto.juegos.mapper.ResumenCategoriaRowMapper;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.NuevoJuego;
@@ -23,13 +25,13 @@ public class JuegoJdbcRepository implements JuegoRepository {
     @Override
     public List<Juego> listar() {
         String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos ORDER BY id";
-        return jdbcTemplate.queryForList(query, Juego.class);
+        return jdbcTemplate.query(query, new JuegoRowMapper()).stream().map(JuegoEntityMapper::toDomain).toList();
     }
 
     @Override
     public Optional<Juego> buscarPorId(long id) {
         String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos where id = ? ";
-        return Optional.ofNullable(jdbcTemplate.queryForObject(query, Juego.class, id));
+        return Optional.ofNullable(jdbcTemplate.queryForObject(query, new JuegoRowMapper(), id)).map(JuegoEntityMapper::toDomain);
     }
 
     @Override
@@ -60,27 +62,30 @@ public class JuegoJdbcRepository implements JuegoRepository {
     @Override
     public List<Juego> buscarPorNombre(String texto) {
         String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE nombre = ?";
-        return jdbcTemplate.queryForList(query, Juego.class);
+        return jdbcTemplate.query(query, new JuegoRowMapper(), texto).stream().map(JuegoEntityMapper::toDomain).toList();
     }
 
     @Override
     public List<Juego> buscarPorPrecioYDuracion(int desde, int hasta, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE precio_centimos BETWEEN = ? AND = ? AND duracion_minutos <= ? ORDER BY precio, id ASC";
+        return jdbcTemplate.query(query, new JuegoRowMapper(), desde, hasta, maxMinutos).stream().map(JuegoEntityMapper::toDomain).toList();
     }
 
     @Override
     public List<Juego> buscarParaGrupo(int jugadores) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE min_jugadores >= ? AND max_jugadores <= jugadores ORDER BY duracion_minutos, id ASC";
+        return jdbcTemplate.query(query, new JuegoRowMapper(), jugadores).stream().map(JuegoEntityMapper::toDomain).toList();
     }
 
     @Override
     public Optional<Juego> buscarMasCortoDeCategoria(String categoria) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE categoria = ?";
+        return Optional.ofNullable(jdbcTemplate.queryForObject(query, new JuegoRowMapper(), categoria)).map(JuegoEntityMapper::toDomain);
     }
 
     @Override
     public List<ResumenCategoria> buscarCategoriasConMinimoDeJuegos(int minimo) {
         String query = "SELECT categoria, COUNT(*) as total FROM juegos GROUP BY categoria HAVING COUNT(*) >= ? ORDER BY total DESC, categoria ASC";
-        return jdbcTemplate.queryForList(query, ResumenCategoria.class, minimo);
+        return jdbcTemplate.query(query, new ResumenCategoriaRowMapper(), minimo); //
     }
 }

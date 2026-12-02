@@ -28,15 +28,53 @@ public interface JuegoRepository {
     Juego crear(NuevoJuego juego);
 
     /**
-     *
-     * @param juego
-     * @return
+     * Método que se responsabiliza de la actualización de un juego en la bdd a través del propio objeto Juego.
+     * @param juego de tipo Juego
+     * @return boolean
      */
     boolean actualizar(Juego juego);
+
+    /**
+     * Método que se responsabiliza de la eliminación de un juego en la bdd a través de su id.
+     * @param id
+     * @return boolean
+     */
     boolean eliminar(long id);
+
+    /**
+     * Método que permite buscar un juego por su nombre.
+     * @param texto de tipo String
+     * @return Lista de juegos.
+     */
     List<Juego> buscarPorNombre(String texto);
+
+    /**
+     * Método que busca por el precio y duración de un juego.
+     * @param desde tipo int
+     * @param hasta tipo int
+     * @param maxMinutos tipo int
+     * @return Lista de juegos
+     */
     List<Juego> buscarPorPrecioYDuracion(int desde, int hasta, int maxMinutos);
+
+    /**
+     *
+     * @param jugadores tipo int
+     * @return Lista de juegos
+     */
     List<Juego> buscarParaGrupo(int jugadores);
+
+    /**
+     *
+     * @param categoria
+     * @return
+     */
     Optional<Juego> buscarMasCortoDeCategoria(String categoria);
+
+    /**
+     * Método que permite buscar a través de la cantidad de la cantidad de juegos que tiene una categoría
+     * @param minimo tipo int
+     * @return Lista de ResumenCategoria
+     */
     List<ResumenCategoria> buscarCategoriasConMinimoDeJuegos(int minimo);
 }

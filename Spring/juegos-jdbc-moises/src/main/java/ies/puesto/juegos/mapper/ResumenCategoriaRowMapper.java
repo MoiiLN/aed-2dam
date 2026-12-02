@@ -9,8 +9,13 @@ import java.sql.SQLException;
 
 final public class ResumenCategoriaRowMapper implements RowMapper<ResumenCategoria> {
     @Override
-    public ResumenCategoria mapRow(ResultSet rs, int rowNum) throws SQLException {
-        return new ResumenCategoria(rs.getString("categoria"), rs.getLong("total"));
+    public ResumenCategoria mapRow(ResultSet rs, int rowNum) {
+        try {
+            return new ResumenCategoria(rs.getString("categoria"), rs.getLong("total"));
+        } catch (SQLException e) {
+            throw new IllegalArgumentException("Error en RowMapper"); //
+        }
+
     }
 
 }

@@ -1,12 +1,13 @@
 package ies.puesto.juegos.model;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 
 public record NuevoJuego(
         @NotBlank String titulo,
-        String genero,
+        @NotBlank String genero,
         int costeEnCentimos,
-        int jugadoresMinimos,
+        @Min(1) int jugadoresMinimos,
         int jugadoresMaximos,
         int minutosDePartida) {
 
