@@ -7,10 +7,11 @@ import ies.puesto.juegos.model.NuevoJuego;
 
 public final class JuegoDominioMapper {
     public static NuevoJuego aNuevoJuego(DatosJuego datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new NuevoJuego(datos.nombreSolicitado(), datos.categoriaSolicitada(), datos.minJugadoresSolicitado(), datos.maxJugadoresSolicitado(), datos.precioSolicitado(), datos.duracionSolicitada()
+        );
     }
 
     public static Juego aJuego(long id, DatosJuego datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new Juego(id, datos.nombreSolicitado(), datos.categoriaSolicitada(), datos.minJugadoresSolicitado(), datos.maxJugadoresSolicitado(), datos.precioSolicitado(), datos.duracionSolicitada());
     }
 }

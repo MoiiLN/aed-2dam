@@ -1,10 +1,13 @@
 package ies.puesto.juegos.controller.api;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
 public record JuegoRequest(
-        String nombre,
-        String categoria,
+        @NotBlank String nombre,
+        @NotBlank String categoria,
         Integer precioCentimos,
-        Integer minJugadores,
+        @Min(1) Integer minJugadores,
         Integer maxJugadores,
         Integer duracionMinutos) {
 
@@ -37,4 +40,5 @@ public record JuegoRequest(
     public Integer duracionMinutos() {
         return duracionMinutos;
     }
+
 }

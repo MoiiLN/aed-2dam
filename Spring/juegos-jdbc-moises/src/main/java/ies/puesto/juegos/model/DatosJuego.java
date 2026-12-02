@@ -37,4 +37,5 @@ public record DatosJuego(
     public int duracionSolicitada() {
         return duracionSolicitada;
     }
+
 }

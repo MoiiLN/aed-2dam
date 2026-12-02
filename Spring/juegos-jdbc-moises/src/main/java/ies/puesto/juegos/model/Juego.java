@@ -9,6 +9,16 @@ public  class Juego {
     private  int jugadoresMaximos;
     private  int minutosDePartida;
 
+    public Juego(long identificador, String titulo, String genero, int costeEnCentimos, int jugadoresMinimos, int jugadoresMaximos, int minutosDePartida) {
+        this.identificador = identificador;
+        this.titulo = titulo;
+        this.genero = genero;
+        this.costeEnCentimos = costeEnCentimos;
+        this.jugadoresMinimos = jugadoresMinimos;
+        this.jugadoresMaximos = jugadoresMaximos;
+        this.minutosDePartida = minutosDePartida;
+    }
+
     public long getIdentificador() {
         return identificador;
     }

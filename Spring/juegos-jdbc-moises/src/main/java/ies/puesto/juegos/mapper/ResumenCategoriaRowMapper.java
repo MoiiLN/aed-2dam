@@ -1,10 +1,16 @@
 package ies.puesto.juegos.mapper;
 
 import ies.puesto.juegos.model.ResumenCategoria;
-import java.sql.ResultSet;
+import org.springframework.jdbc.core.RowMapper;
 
-final class ResumenCategoriaRowMapper{
-    public ResumenCategoria mapRow(ResultSet rs)  {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+import java.io.IOException;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+final public class ResumenCategoriaRowMapper implements RowMapper<ResumenCategoria> {
+    @Override
+    public ResumenCategoria mapRow(ResultSet rs, int rowNum) throws SQLException {
+        return new ResumenCategoria(rs.getString("categoria"), rs.getLong("total"));
     }
+
 }

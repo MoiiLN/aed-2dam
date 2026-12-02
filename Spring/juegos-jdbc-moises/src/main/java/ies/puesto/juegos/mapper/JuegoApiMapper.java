@@ -12,7 +12,7 @@ public final class JuegoApiMapper {
     private JuegoApiMapper() {}
 
     public static DatosJuego toDomain(JuegoRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new DatosJuego(request.nombre(), request.categoria(), request.minJugadores(), request.maxJugadores(), request.precioCentimos(), request.duracionMinutos());
     }
 
     public static JuegoResponse toApi(Juego juego) {
@@ -20,6 +20,6 @@ public final class JuegoApiMapper {
     }
 
     public static ResumenCategoriaResponse toApi(ResumenCategoria resumen) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new ResumenCategoriaResponse(resumen.genero(), resumen.totalJuegos());
     }
 }

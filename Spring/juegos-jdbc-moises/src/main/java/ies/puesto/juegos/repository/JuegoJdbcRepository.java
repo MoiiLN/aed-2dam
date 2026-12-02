@@ -1,5 +1,6 @@
 package ies.puesto.juegos.repository;
 
+import ies.puesto.juegos.mapper.ResumenCategoriaRowMapper;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.NuevoJuego;
 import ies.puesto.juegos.model.ResumenCategoria;
@@ -8,10 +9,12 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Repository("juegoJdbcRepository")
 public class JuegoJdbcRepository implements JuegoRepository {
     private final JdbcTemplate jdbcTemplate;
+    private final AtomicLong secuencia = new AtomicLong();
 
     public JuegoJdbcRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
@@ -19,32 +22,45 @@ public class JuegoJdbcRepository implements JuegoRepository {
 
     @Override
     public List<Juego> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos ORDER BY id";
+        return jdbcTemplate.queryForList(query, Juego.class);
     }
 
     @Override
     public Optional<Juego> buscarPorId(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos where id = ? ";
+        return Optional.ofNullable(jdbcTemplate.queryForObject(query, Juego.class, id));
     }
 
     @Override
     public Juego crear(NuevoJuego juego) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        long id = secuencia.incrementAndGet();
+        String sql = "INSERT INTO juegos (id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        int result = jdbcTemplate.update(sql, id, juego.titulo(), juego.genero(), juego.costeEnCentimos(), juego.jugadoresMinimos(), juego.jugadoresMaximos(), juego.minutosDePartida());
+        if (result > 0) {
+            return new Juego(id, juego.titulo(), juego.genero(), juego.costeEnCentimos(), juego.jugadoresMinimos(), juego.jugadoresMaximos(), juego.minutosDePartida());
+        }
+        throw new IllegalArgumentException("No se pudo crear el juego.");
     }
 
     @Override
     public boolean actualizar(Juego juego) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String sql = "UPDATE juegos SET nombre = ?, categoria = ?, precio_centimos = ?, min_jugadores = ?, max_jugadores = ?, duracion_minutos = ? WHERE id = ?";
+        int result = jdbcTemplate.update(sql, juego.getTitulo(), juego.getGenero(), juego.getCosteEnCentimos(), juego.getJugadoresMinimos(), juego.getJugadoresMaximos(), juego.getMinutosDePartida(), juego.getIdentificador());
+        return result > 0;
     }
 
     @Override
     public boolean eliminar(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String sql = "DELETE FROM juegos WHERE id = ?";
+        int result = jdbcTemplate.update(sql, id);
+        return result > 0;
     }
 
     @Override
     public List<Juego> buscarPorNombre(String texto) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE nombre = ?";
+        return jdbcTemplate.queryForList(query, Juego.class);
     }
 
     @Override
@@ -64,6 +80,7 @@ public class JuegoJdbcRepository implements JuegoRepository {
 
     @Override
     public List<ResumenCategoria> buscarCategoriasConMinimoDeJuegos(int minimo) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "SELECT categoria, COUNT(*) as total FROM juegos GROUP BY categoria HAVING COUNT(*) >= ? ORDER BY total DESC, categoria ASC";
+        return jdbcTemplate.queryForList(query, ResumenCategoria.class, minimo);
     }
 }

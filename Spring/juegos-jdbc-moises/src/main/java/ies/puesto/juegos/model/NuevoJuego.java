@@ -1,12 +1,15 @@
 package ies.puesto.juegos.model;
 
+import jakarta.validation.constraints.NotBlank;
+
 public record NuevoJuego(
-        String titulo,
+        @NotBlank String titulo,
         String genero,
         int costeEnCentimos,
         int jugadoresMinimos,
         int jugadoresMaximos,
         int minutosDePartida) {
+
     @Override
     public String titulo() {
         return titulo;
