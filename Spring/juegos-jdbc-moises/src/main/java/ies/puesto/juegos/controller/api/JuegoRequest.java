@@ -2,14 +2,15 @@ package ies.puesto.juegos.controller.api;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 public record JuegoRequest(
         @NotBlank String nombre,
         @NotBlank String categoria,
-        Integer precioCentimos,
-        @Min(1) Integer minJugadores,
-        Integer maxJugadores,
-        Integer duracionMinutos) {
+        @Positive Integer precioCentimos,
+        @Positive @Min(1) Integer minJugadores,
+        @Positive Integer maxJugadores,
+        @Positive @Min(1) Integer duracionMinutos) {
 
     @Override
     public String nombre() {

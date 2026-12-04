@@ -45,7 +45,7 @@ public class JuegoJdbcController {
             @ApiResponse(responseCode = "404", description = "No existe un juego con esa id.")
     })
     public ResponseEntity<?> buscarPorId(@PathVariable long id) {
-        return ResponseEntity.of(servicio.buscarPorId(id));
+        return ResponseEntity.of(servicio.buscarPorId(id).map(JuegoApiMapper::toApi));
     }
 
     @PostMapping
@@ -71,7 +71,8 @@ public class JuegoJdbcController {
         DatosJuego datosJuego = JuegoApiMapper.toDomain(request);
         Optional<Juego> result = servicio.actualizar(id, datosJuego);
         if (result.isPresent()) {
-            return ResponseEntity.ok(result);
+            JuegoResponse response = JuegoApiMapper.toApi(result.get());
+            return ResponseEntity.ok(response);
         }
         return ResponseEntity.notFound().build();
     }
@@ -82,7 +83,7 @@ public class JuegoJdbcController {
             @ApiResponse(responseCode = "204", description = "El juego se ha eliminado correctamente."),
             @ApiResponse(responseCode = "404", description = "La tarea no existe.")
     })
-    public ResponseEntity<?> eliminar(@NotBlank @PathVariable long id) {
+    public ResponseEntity<?> eliminar(@PathVariable long id) {
         boolean result = servicio.eliminar(id);
         if (result) {
             return ResponseEntity.noContent().build();
@@ -92,32 +93,33 @@ public class JuegoJdbcController {
 
     @GetMapping("/busquedas/por-nombre")
     @Operation(summary = "Obtener un juego a través de su nombre en la bdd.")
-    public List<JuegoResponse> buscarPorNombre(@NotBlank String texto) {
+    public List<JuegoResponse> buscarPorNombre(@NotBlank @RequestParam String texto) {
         return JuegoApiMapper.toResponses(servicio.buscarPorNombre(texto));
     }
 
     @GetMapping("/busquedas/por-precio-y-duracion")
     @Operation(summary = "Obtener un juego a través de su precio y su duración.")
-    public List<JuegoResponse> buscarPorPrecioYDuracion(@NotBlank int desde, int hasta, int maxMinutos) {
+    public List<JuegoResponse> buscarPorPrecioYDuracion(@RequestParam int desde, @RequestParam int hasta, @RequestParam int maxMinutos) {
         return JuegoApiMapper.toResponses(servicio.buscarPorPrecioYDuracion(desde, hasta, maxMinutos));
     }
 
     @GetMapping("/busquedas/para-grupo")
-    public List<JuegoResponse> buscarParaGrupo(@NotBlank int jugadores) {
+    public List<JuegoResponse> buscarParaGrupo(@RequestParam int jugadores) {
         return JuegoApiMapper.toResponses(servicio.buscarParaGrupo(jugadores));
     }
 
     @GetMapping("/busquedas/mas-corto")
-    public ResponseEntity<?> buscarMasCortoDeCategoria(@NotBlank String categoria) {
+    public ResponseEntity<?> buscarMasCortoDeCategoria(@RequestParam String categoria) {
         Optional<Juego> result = servicio.buscarMasCortoDeCategoria(categoria);
         if (result.isPresent()) {
-            return ResponseEntity.ok(result);
+            JuegoResponse response = JuegoApiMapper.toApi(result.get());
+            return ResponseEntity.ok(response);
         }
         return ResponseEntity.notFound().build();
     }
 
     @GetMapping("/busquedas/resumen-categorias")
-    public List<ResumenCategoriaResponse> buscarCategoriasConMinimoDeJuegos(@NotBlank int minimo) {
+    public List<ResumenCategoriaResponse> buscarCategoriasConMinimoDeJuegos(@RequestParam int minimo) {
         return JuegoApiMapper.toListApi(servicio.buscarCategoriasConMinimoDeJuegos(minimo));
     }
 }

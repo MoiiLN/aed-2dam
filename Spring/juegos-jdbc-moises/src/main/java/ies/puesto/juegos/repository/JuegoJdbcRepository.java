@@ -16,10 +16,12 @@ import java.util.concurrent.atomic.AtomicLong;
 @Repository("juegoJdbcRepository")
 public class JuegoJdbcRepository implements JuegoRepository {
     private final JdbcTemplate jdbcTemplate;
-    private final AtomicLong secuencia = new AtomicLong();
+    private final AtomicLong secuencia;
 
     public JuegoJdbcRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
+        Long maxId = jdbcTemplate.queryForObject("SELECT COALESCE(MAX(id), 0) FROM juegos", Long.class);
+        this.secuencia = new AtomicLong(maxId);
     }
 
     @Override
@@ -30,8 +32,8 @@ public class JuegoJdbcRepository implements JuegoRepository {
 
     @Override
     public Optional<Juego> buscarPorId(long id) {
-        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos where id = ? ";
-        return Optional.ofNullable(jdbcTemplate.queryForObject(query, new JuegoRowMapper(), id)).map(JuegoEntityMapper::toDomain);
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE id = ?";
+        return jdbcTemplate.query(query, new JuegoRowMapper(), id).stream().map(JuegoEntityMapper::toDomain).findFirst();
     }
 
     @Override
@@ -67,25 +69,25 @@ public class JuegoJdbcRepository implements JuegoRepository {
 
     @Override
     public List<Juego> buscarPorPrecioYDuracion(int desde, int hasta, int maxMinutos) {
-        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE precio_centimos BETWEEN = ? AND = ? AND duracion_minutos <= ? ORDER BY precio, id ASC";
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE precio_centimos BETWEEN ? AND ? AND duracion_minutos <= ? ORDER BY precio_centimos, id ASC";
         return jdbcTemplate.query(query, new JuegoRowMapper(), desde, hasta, maxMinutos).stream().map(JuegoEntityMapper::toDomain).toList();
     }
 
     @Override
     public List<Juego> buscarParaGrupo(int jugadores) {
-        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE min_jugadores >= ? AND max_jugadores <= jugadores ORDER BY duracion_minutos, id ASC";
-        return jdbcTemplate.query(query, new JuegoRowMapper(), jugadores).stream().map(JuegoEntityMapper::toDomain).toList();
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE min_jugadores <= ? AND max_jugadores >= ? ORDER BY duracion_minutos, id ASC";
+        return jdbcTemplate.query(query, new JuegoRowMapper(), jugadores, jugadores).stream().map(JuegoEntityMapper::toDomain).toList();
     }
 
     @Override
     public Optional<Juego> buscarMasCortoDeCategoria(String categoria) {
-        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE categoria = ?";
-        return Optional.ofNullable(jdbcTemplate.queryForObject(query, new JuegoRowMapper(), categoria)).map(JuegoEntityMapper::toDomain);
+        String query = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos WHERE categoria = ? ORDER BY duracion_minutos ASC, id ASC LIMIT 1";
+        return jdbcTemplate.query(query, new JuegoRowMapper(), categoria).stream().map(JuegoEntityMapper::toDomain).findFirst();
     }
 
     @Override
     public List<ResumenCategoria> buscarCategoriasConMinimoDeJuegos(int minimo) {
         String query = "SELECT categoria, COUNT(*) as total FROM juegos GROUP BY categoria HAVING COUNT(*) >= ? ORDER BY total DESC, categoria ASC";
-        return jdbcTemplate.query(query, new ResumenCategoriaRowMapper(), minimo); //
+        return jdbcTemplate.query(query, new ResumenCategoriaRowMapper(), minimo);
     }
 }
