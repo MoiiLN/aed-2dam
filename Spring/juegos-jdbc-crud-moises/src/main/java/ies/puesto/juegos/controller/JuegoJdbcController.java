@@ -31,7 +31,7 @@ public class JuegoJdbcController {
 
     @GetMapping
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "")
+            @ApiResponse(responseCode = "200", description = "Lista de juegos devuelta correctamente")
     })
     public List<JuegoResponse> listar() {
         throw new UnsupportedOperationException("Pendiente de implementar");
@@ -39,18 +39,28 @@ public class JuegoJdbcController {
 
     @GetMapping("/{id}")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "")
+            @ApiResponse(responseCode = "200", description = "Juego encontrado correctamente"),
+            @ApiResponse(responseCode = "400", description = "ID inválido"),
+            @ApiResponse(responseCode = "404", description = "No existe ningún juego por ese id"),
     })
     public ResponseEntity<?> buscarPorId(@PathVariable("id") long id) {
         throw new UnsupportedOperationException("Pendiente de implementar");
     }
 
     @PostMapping
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "El juego se ha creado correctamente"),
+            @ApiResponse(responseCode = "400", description = "El cuerpo es inválido"),
+    })
     public ResponseEntity<JuegoResponse> crear(@RequestBody JuegoRequest request) {
         throw new UnsupportedOperationException("Pendiente de implementar");
     }
-
     @PutMapping("/{id}")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "El juego se ha actualizado"),
+            @ApiResponse(responseCode = "400", description = "El ID o el cuerpo son inválidos"),
+            @ApiResponse(responseCode = "404", description = "El juego que intentas actualizar no existe"),
+    })
     public ResponseEntity<?> actualizar(
             @PathVariable("id") long id,
             @RequestBody JuegoRequest request) {
@@ -58,16 +68,28 @@ public class JuegoJdbcController {
     }
 
     @DeleteMapping("/{id}")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Se ha eliminado el juego"),
+            @ApiResponse(responseCode = "400", description = "El ID es inválido"),
+            @ApiResponse(responseCode = "404", description = "No existe el juego que intentas eliminar")
+    })
     public ResponseEntity<?> eliminar(@PathVariable("id") long id) {
         throw new UnsupportedOperationException("Pendiente de implementar");
     }
 
     @GetMapping("/busquedas/nombre")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Se devuelven los juegos que coinciden"),
+            @ApiResponse(responseCode = "400", description = "El filtro falta o es inválido")
+    })
     public List<JuegoResponse> buscarPorNombre(@RequestParam("texto") String texto) {
         throw new UnsupportedOperationException("Pendiente de implementar");
     }
-
     @GetMapping("/busquedas/categoria-y-duracion")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Se devuelven los juegos que coinciden"),
+            @ApiResponse(responseCode = "400", description = "El filtro falta o es inválido")
+    })
     public List<JuegoResponse> buscarPorCategoriaYDuracion(
             @RequestParam("categoria") String categoria,
             @RequestParam("maxMinutos") int maxMinutos) {
@@ -75,6 +97,11 @@ public class JuegoJdbcController {
     }
 
     @GetMapping("/busquedas/mas-barato-para-grupo")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Se devuelven los juegos que coinciden"),
+            @ApiResponse(responseCode = "400", description = "El filtro falta o es inválido"),
+            @ApiResponse(responseCode = "404", description = "Ningún juego cumple los filtros")
+    })
     public ResponseEntity<?> buscarMasBaratoParaGrupo(
             @RequestParam("jugadores") int jugadores,
             @RequestParam("maxMinutos") int maxMinutos) {

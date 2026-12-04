@@ -3,6 +3,7 @@ package ies.puesto.juegos.service;
 import ies.puesto.juegos.model.DatosJuego;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.repository.IJuegoRepository;
+import org.apache.catalina.valves.JsonErrorReportValve;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
@@ -19,41 +20,41 @@ public class JuegoService implements IJuegoService {
 
     @Override
     public List<Juego> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.listar();
     }
 
     @Override
     public Optional<Juego> buscarPorId(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarPorId(id);
     }
 
     @Override
     public Juego crear(DatosJuego datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new Juego(repository.crear(datos), datos.nombreSolicitado(), datos.categoriaSolicitada(), datos.minJugadoresSolicitado(), datos.maxJugadoresSolicitado(), datos.precioSolicitado(), datos.duracionSolicitada());
     }
 
     @Override
     public Optional<Juego> actualizar(long id, DatosJuego datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.actualizar(id, datos);
     }
 
     @Override
     public boolean eliminar(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.eliminar(id);
     }
 
     @Override
     public List<Juego> buscarPorNombre(String texto) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarPorNombre(texto);
     }
 
     @Override
     public List<Juego> buscarPorCategoriaYDuracion(String categoria, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarPorCategoriaYDuracion(categoria, maxMinutos);
     }
 
     @Override
     public Optional<Juego> buscarMasBaratoParaGrupo(int jugadores, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarMasBaratoParaGrupo(jugadores, maxMinutos);
     }
 }

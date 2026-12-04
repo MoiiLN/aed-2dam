@@ -13,6 +13,7 @@ public record JuegoRequest(
         @NotNull @Min(1) @Max(20) Integer minJugadores,
         @NotNull @Min(1) @Max(20) Integer maxJugadores,
         @NotNull @Min(1) @Max(600) Integer duracionMinutos) {
+
     @Override
     public String nombre() {
         return nombre;

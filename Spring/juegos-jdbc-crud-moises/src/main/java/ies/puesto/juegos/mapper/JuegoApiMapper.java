@@ -10,7 +10,7 @@ public final class JuegoApiMapper {
     }
 
     public static DatosJuego toDomain(JuegoRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new DatosJuego(request.nombre(), request.categoria());
     }
 
     public static JuegoResponse toApi(Juego juego) {
