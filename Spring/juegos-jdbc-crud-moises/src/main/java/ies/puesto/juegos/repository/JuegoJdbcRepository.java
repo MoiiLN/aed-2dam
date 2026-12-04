@@ -2,10 +2,12 @@ package ies.puesto.juegos.repository;
 
 import ies.puesto.juegos.model.DatosJuego;
 import ies.puesto.juegos.model.Juego;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository("juegosJdbcRepository")
 public class JuegoJdbcRepository implements IJuegoRepository {
     @Override
     public List<Juego> listar() {

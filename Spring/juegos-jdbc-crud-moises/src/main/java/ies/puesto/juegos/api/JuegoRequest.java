@@ -13,4 +13,33 @@ public record JuegoRequest(
         @NotNull @Min(1) @Max(20) Integer minJugadores,
         @NotNull @Min(1) @Max(20) Integer maxJugadores,
         @NotNull @Min(1) @Max(600) Integer duracionMinutos) {
+    @Override
+    public String nombre() {
+        return nombre;
+    }
+
+    @Override
+    public String categoria() {
+        return categoria;
+    }
+
+    @Override
+    public Integer precioCentimos() {
+        return precioCentimos;
+    }
+
+    @Override
+    public Integer minJugadores() {
+        return minJugadores;
+    }
+
+    @Override
+    public Integer maxJugadores() {
+        return maxJugadores;
+    }
+
+    @Override
+    public Integer duracionMinutos() {
+        return duracionMinutos;
+    }
 }
