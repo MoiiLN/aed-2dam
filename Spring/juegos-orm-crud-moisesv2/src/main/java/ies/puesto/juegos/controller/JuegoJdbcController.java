@@ -7,6 +7,7 @@ import ies.puesto.juegos.mapper.JuegoApiMapper;
 import ies.puesto.juegos.model.DatosJuego;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.service.IJuegoService;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -71,7 +72,13 @@ public class JuegoJdbcController {
     public ResponseEntity<?> actualizar(
             @PathVariable("id") long id,
             @RequestBody JuegoRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        DatosJuego datos = JuegoApiMapper.toDomain(request);
+        Optional<Juego> juegoOptional = juegoService.actualizar(id, datos);
+        if (juegoOptional.isEmpty()) {
+            return ResponseEntity.of(Optional.empty());
+        }
+        JuegoResponse juegoResponse = JuegoApiMapper.toApi(juegoOptional.get());
+        return ResponseEntity.of(Optional.of(juegoResponse));
     }
 
     @DeleteMapping("/{id}")
@@ -93,7 +100,7 @@ public class JuegoJdbcController {
     public List<JuegoResponse> buscarPorCategoriaYDuracion(
             @RequestParam("categoria") String categoria,
             @RequestParam("maxMinutos") int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return JuegoApiMapper.toResponses(juegoService.buscarPorCategoriaYDuracion(categoria, maxMinutos));
     }
 
     @GetMapping("/busquedas/mas-barato-para-grupo")

@@ -32,13 +32,12 @@ public class JuegoService implements IJuegoService {
     @Override
     public Juego crear(DatosJuego datos) {
         long id = juegoJdbcRepository.crear(datos);
-        Juego juego = JuegoDominioMapper.aJuego(id, datos);
-        return juego;
+        return JuegoDominioMapper.aJuego(id, datos);
     }
 
     @Override
     public Optional<Juego> actualizar(long id, DatosJuego datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return juegoJdbcRepository.actualizar(id, datos);
     }
 
     @Override
@@ -54,11 +53,11 @@ public class JuegoService implements IJuegoService {
 
     @Override
     public List<Juego> buscarPorCategoriaYDuracion(String categoria, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return juegoJdbcRepository.buscarPorCategoriaYDuracion(categoria, maxMinutos);
     }
 
     @Override
     public Optional<Juego> buscarMasBaratoParaGrupo(int jugadores, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return juegoJdbcRepository.buscarMasBaratoParaGrupo(jugadores, maxMinutos);
     }
 }

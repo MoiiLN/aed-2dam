@@ -9,7 +9,7 @@ public class JuegoEntityOrm {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private Long idFila;
+    private long idFila;
 
     @Column(name = "nombre")
     private String nombreFila;
@@ -74,5 +74,33 @@ public class JuegoEntityOrm {
 
     public int getDuracionFila() {
         return duracionFila;
+    }
+
+    public void setIdFila(long idFila) {
+        this.idFila = idFila;
+    }
+
+    public void setNombreFila(String nombreFila) {
+        this.nombreFila = nombreFila;
+    }
+
+    public void setCategoriaFila(String categoriaFila) {
+        this.categoriaFila = categoriaFila;
+    }
+
+    public void setPrecioFila(int precioFila) {
+        this.precioFila = precioFila;
+    }
+
+    public void setMinJugadoresFila(int minJugadoresFila) {
+        this.minJugadoresFila = minJugadoresFila;
+    }
+
+    public void setMaxJugadoresFila(int maxJugadoresFila) {
+        this.maxJugadoresFila = maxJugadoresFila;
+    }
+
+    public void setDuracionFila(int duracionFila) {
+        this.duracionFila = duracionFila;
     }
 }

@@ -5,12 +5,14 @@ import ies.puesto.juegos.mapper.JuegoEntityOrmMapper;
 import ies.puesto.juegos.model.DatosJuego;
 import ies.puesto.juegos.model.Juego;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @Repository("juegoJpaRepository")
+@Transactional(readOnly = true)
 public class JuegoJpaRepository implements IJuegoRepository {
 
     private final IJuegoJpaSpringRepository jpaRepository;
@@ -40,32 +42,53 @@ public class JuegoJpaRepository implements IJuegoRepository {
     }
 
     @Override
+    @Transactional()
     public long crear(DatosJuego datos) {
-        return 0;
+        JuegoEntityOrm juegoOrm = JuegoEntityOrmMapper.toEntity(datos);
+        JuegoEntityOrm juegoCreado = jpaRepository.save(juegoOrm);
+        return juegoCreado.getIdFila();
     }
 
     @Override
+    @Transactional()
     public Optional<Juego> actualizar(long id, DatosJuego datos) {
-        return Optional.empty();
+        JuegoEntityOrm juegoOrm = JuegoEntityOrmMapper.toEntity(datos);
+        juegoOrm.setIdFila(id);
+        if (buscarPorId(id).isEmpty()) {
+            return Optional.empty();
+        }
+        JuegoEntityOrm juegoActualizado = jpaRepository.save(juegoOrm);
+        Juego juego = JuegoEntityOrmMapper.toDomain(juegoActualizado);
+        return Optional.of(juego);
     }
 
     @Override
+    @Transactional()
     public boolean eliminar(long id) {
-        return false;
+        if (buscarPorId(id).isEmpty()) {
+            return false;
+        }
+        jpaRepository.deleteById(id);
+        return true;
     }
 
     @Override
     public List<Juego> buscarPorNombre(String texto) {
-        return List.of();
+        return JuegoEntityOrmMapper.toJuegos(jpaRepository.findByNombre(texto.toLowerCase()));
     }
 
     @Override
     public List<Juego> buscarPorCategoriaYDuracion(String categoria, int maxMinutos) {
-        return List.of();
+        return JuegoEntityOrmMapper.toJuegos(jpaRepository.findByCategoriaYDuracion(categoria, maxMinutos));
     }
 
     @Override
     public Optional<Juego> buscarMasBaratoParaGrupo(int jugadores, int maxMinutos) {
+//        Optional<JuegoEntityOrm> juegoOrm = jpaRepository.findByMasBaratoParaGrupo(jugadores, maxMinutos);
+//        if (juegoOrm.isEmpty()) {
+//            return Optional.empty();
+//        }
+//        return Optional.of(JuegoEntityOrmMapper.toDomain(juegoOrm.get()));
         return Optional.empty();
     }
 
