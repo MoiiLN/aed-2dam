@@ -25,4 +25,32 @@ public class JuegoEntity {
         this.maxJugadoresFila = maxJugadoresFila;
         this.duracionFila = duracionFila;
     }
+
+    public long getIdFila() {
+        return idFila;
+    }
+
+    public String getNombreFila() {
+        return nombreFila;
+    }
+
+    public String getCategoriaFila() {
+        return categoriaFila;
+    }
+
+    public int getPrecioFila() {
+        return precioFila;
+    }
+
+    public int getMinJugadoresFila() {
+        return minJugadoresFila;
+    }
+
+    public int getMaxJugadoresFila() {
+        return maxJugadoresFila;
+    }
+
+    public int getDuracionFila() {
+        return duracionFila;
+    }
 }

@@ -1,0 +1,15 @@
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/TalleresApplication.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/api/TallerRequest.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/api/TallerResponse.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/controller/TallerJpaController.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/entity/TallerEntity.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/mapper/TallerApiMapper.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/mapper/TallerDominioMapper.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/mapper/TallerEntityMapper.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/model/DatosTaller.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/model/Taller.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/repository/ITallerRepository.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/repository/TallerJpaRepository.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/repository/TallerSpringDataRepository.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/service/ITallerService.java
+/home/alumno/aed-2dam/Spring/talleres-jpa-moises/src/main/java/ies/puesto/talleres/service/TallerService.java

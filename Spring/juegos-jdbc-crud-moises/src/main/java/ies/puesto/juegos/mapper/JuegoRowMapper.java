@@ -9,6 +9,13 @@ import java.sql.SQLException;
 public final class JuegoRowMapper implements RowMapper<JuegoEntity> {
     @Override
     public JuegoEntity mapRow(ResultSet rs, int rowNum) throws SQLException {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new JuegoEntity(
+                rs.getLong("id"),
+                rs.getString("nombre"),
+                rs.getString("categoria"),
+                rs.getInt("precio_centimos"),
+                rs.getInt("min_jugadores"),
+                rs.getInt("max_jugadores"),
+                rs.getInt("duracion_minutos"));
     }
 }

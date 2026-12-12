@@ -8,6 +8,8 @@ public final class JuegoEntityMapper {
     }
 
     public static Juego toDomain(JuegoEntity entity) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new Juego(entity.getIdFila(), entity.getNombreFila(), entity.getCategoriaFila(),
+                entity.getPrecioFila(), entity.getMinJugadoresFila(),
+                entity.getMaxJugadoresFila(), entity.getDuracionFila());
     }
 }

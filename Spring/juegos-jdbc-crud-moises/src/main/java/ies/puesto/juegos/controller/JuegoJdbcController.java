@@ -3,6 +3,9 @@ package ies.puesto.juegos.controller;
 import ies.puesto.juegos.api.JuegoRequest;
 import ies.puesto.juegos.api.JuegoResponse;
 
+import ies.puesto.juegos.mapper.JuegoApiMapper;
+import ies.puesto.juegos.model.DatosJuego;
+import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.service.IJuegoService;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -18,7 +21,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.net.URI;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v1/juegos")
@@ -34,7 +39,7 @@ public class JuegoJdbcController {
             @ApiResponse(responseCode = "200", description = "Lista de juegos devuelta correctamente")
     })
     public List<JuegoResponse> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return JuegoApiMapper.toResponses(service.listar());
     }
 
     @GetMapping("/{id}")
@@ -44,7 +49,7 @@ public class JuegoJdbcController {
             @ApiResponse(responseCode = "404", description = "No existe ningún juego por ese id"),
     })
     public ResponseEntity<?> buscarPorId(@PathVariable("id") long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return ResponseEntity.of(service.buscarPorId(id).map(JuegoApiMapper::toApi));
     }
 
     @PostMapping
@@ -53,7 +58,13 @@ public class JuegoJdbcController {
             @ApiResponse(responseCode = "400", description = "El cuerpo es inválido"),
     })
     public ResponseEntity<JuegoResponse> crear(@RequestBody JuegoRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        DatosJuego datosJuego = JuegoApiMapper.toDomain(request);
+        Juego juego = service.crear(datosJuego);
+        JuegoResponse juegoResponse = JuegoApiMapper.toApi(juego);
+        if (juegoResponse != null) {
+            return ResponseEntity.created(URI.create("/api/v1/juegos/" + juego.getIdentificador())).body(juegoResponse);
+        }
+        return ResponseEntity.badRequest().build();
     }
     @PutMapping("/{id}")
     @ApiResponses({
@@ -64,7 +75,13 @@ public class JuegoJdbcController {
     public ResponseEntity<?> actualizar(
             @PathVariable("id") long id,
             @RequestBody JuegoRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        DatosJuego datosJuego = JuegoApiMapper.toDomain(request);
+        Optional<Juego> result = service.actualizar(id, datosJuego);
+        if (result.isPresent()) {
+            JuegoResponse response = JuegoApiMapper.toApi(result.get());
+            return ResponseEntity.ok(response);
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")
@@ -74,7 +91,11 @@ public class JuegoJdbcController {
             @ApiResponse(responseCode = "404", description = "No existe el juego que intentas eliminar")
     })
     public ResponseEntity<?> eliminar(@PathVariable("id") long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        boolean result = service.eliminar(id);
+        if (result) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @GetMapping("/busquedas/nombre")
@@ -83,7 +104,7 @@ public class JuegoJdbcController {
             @ApiResponse(responseCode = "400", description = "El filtro falta o es inválido")
     })
     public List<JuegoResponse> buscarPorNombre(@RequestParam("texto") String texto) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return JuegoApiMapper.toResponses(service.buscarPorNombre(texto));
     }
     @GetMapping("/busquedas/categoria-y-duracion")
     @ApiResponses({
@@ -93,7 +114,7 @@ public class JuegoJdbcController {
     public List<JuegoResponse> buscarPorCategoriaYDuracion(
             @RequestParam("categoria") String categoria,
             @RequestParam("maxMinutos") int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return JuegoApiMapper.toResponses(service.buscarPorCategoriaYDuracion(categoria, maxMinutos));
     }
 
     @GetMapping("/busquedas/mas-barato-para-grupo")
@@ -105,6 +126,11 @@ public class JuegoJdbcController {
     public ResponseEntity<?> buscarMasBaratoParaGrupo(
             @RequestParam("jugadores") int jugadores,
             @RequestParam("maxMinutos") int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        Optional<Juego> result = service.buscarMasBaratoParaGrupo(jugadores, maxMinutos);
+        if (result.isPresent()) {
+            JuegoResponse response = JuegoApiMapper.toApi(result.get());
+            return ResponseEntity.ok(response);
+        }
+        return ResponseEntity.notFound().build();
     }
 }
