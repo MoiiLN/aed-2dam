@@ -1,5 +1,7 @@
 package ies.puesto.talleres.repository;
 
+import ies.puesto.talleres.entity.TallerEntity;
+import ies.puesto.talleres.mapper.TallerEntityMapper;
 import ies.puesto.talleres.model.DatosTaller;
 import ies.puesto.talleres.model.Taller;
 import org.springframework.stereotype.Repository;
@@ -18,41 +20,59 @@ public class TallerJpaRepository implements ITallerRepository {
 
     @Override
     public List<Taller> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        List<TallerEntity> entities = entidades.findAll();
+        return TallerEntityMapper.toDomains(entities);
     }
 
     @Override
     public Optional<Taller> buscarPorId(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        Optional<TallerEntity> entityOptional = entidades.findById(id);
+        if (entityOptional.isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.of(TallerEntityMapper.toDomain(entityOptional.get()));
     }
 
     @Override
     public long crear(DatosTaller datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        TallerEntity entity = TallerEntityMapper.toEntity(datos);
+        TallerEntity entityCreated = entidades.save(entity);
+        return entityCreated.getId();
     }
 
     @Override
     public Optional<Taller> actualizar(long id, DatosTaller datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        TallerEntity tallerEntity = TallerEntityMapper.toEntity(datos);
+        tallerEntity.setId(id);
+        if (buscarPorId(id).isEmpty()) {
+            return Optional.empty();
+        }
+        TallerEntity tallerActualizado = entidades.save(tallerEntity);
+        Taller taller = TallerEntityMapper.toDomain(tallerActualizado);
+        return Optional.of(taller);
     }
 
     @Override
     public boolean eliminar(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        if (buscarPorId(id).isEmpty()) {
+            return false;
+        }
+        entidades.deleteById(id);
+        return true;
     }
 
     @Override
     public List<Taller> buscarPorNombre(String texto) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return TallerEntityMapper.toDomains(entidades.buscarPorNombreLiteral(texto));
     }
 
     @Override
     public List<Taller> buscarPorCategoriaYDuracion(String categoria, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return TallerEntityMapper.toDomains(entidades.buscarPorCategoriaYDuracion(categoria, maxMinutos));
     }
 
     @Override
     public Optional<Taller> buscarMasBaratoParaGrupo(int participantes, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return Optional.of(TallerEntityMapper.toDomain(entidades.buscarMasBaratoParaGrupo(participantes, maxMinutos).get()));
     }
 }

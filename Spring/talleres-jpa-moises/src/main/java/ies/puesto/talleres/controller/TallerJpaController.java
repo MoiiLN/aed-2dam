@@ -2,6 +2,8 @@ package ies.puesto.talleres.controller;
 
 import ies.puesto.talleres.api.TallerRequest;
 import ies.puesto.talleres.api.TallerResponse;
+import ies.puesto.talleres.mapper.TallerApiMapper;
+import ies.puesto.talleres.model.Taller;
 import ies.puesto.talleres.service.ITallerService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v1/talleres")
@@ -29,12 +33,22 @@ public class TallerJpaController {
 
     @GetMapping
     public List<TallerResponse> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        List<Taller> tallerList = service.listar();
+        List<TallerResponse> tallerResponses = new ArrayList<>();
+        for (Taller taller : tallerList) {
+            tallerResponses.add(TallerApiMapper.toApi(taller));
+        }
+        return tallerResponses;
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<TallerResponse> buscarPorId(@PathVariable("id") long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        Optional<Taller> tallerOptional = service.buscarPorId(id);
+        if (tallerOptional.isEmpty()) {
+            return ResponseEntity.of(Optional.empty()); //
+        }
+        TallerResponse tallerResponse = TallerApiMapper.toApi(tallerOptional.get());
+        return ResponseEntity.of(Optional.of(tallerResponse));
     }
 
     @PostMapping
@@ -51,19 +65,24 @@ public class TallerJpaController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<TallerResponse> eliminar(@PathVariable("id") long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        boolean respuesta = service.eliminar(id);
+        if (!respuesta) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/busquedas/nombre")
     public List<TallerResponse> buscarPorNombre(@RequestParam("texto") String texto) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        List<Taller> tallerList = service.buscarPorNombre(texto);
+        return service.buscarPorNombre(texto).stream().map(TallerApiMapper::toApi).toList();
     }
 
     @GetMapping("/busquedas/categoria-y-duracion")
     public List<TallerResponse> buscarPorCategoriaYDuracion(
             @RequestParam("categoria") String categoria,
             @RequestParam("maxMinutos") int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return TallerApiMapper.toResponses(service.buscarPorCategoriaYDuracion(categoria, maxMinutos));
     }
 
     @GetMapping("/busquedas/mas-barato-para-grupo")

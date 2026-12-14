@@ -21,12 +21,12 @@ public class TallerService implements ITallerService {
 
     @Override
     public List<Taller> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.listar();
     }
 
     @Override
     public Optional<Taller> buscarPorId(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarPorId(id);
     }
 
     @Override
@@ -36,26 +36,26 @@ public class TallerService implements ITallerService {
 
     @Override
     public Optional<Taller> actualizar(long id, DatosTaller datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.actualizar(id, datos);
     }
 
     @Override
     public boolean eliminar(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.eliminar(id);
     }
 
     @Override
     public List<Taller> buscarPorNombre(String texto) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarPorNombre(texto);
     }
 
     @Override
     public List<Taller> buscarPorCategoriaYDuracion(String categoria, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarPorCategoriaYDuracion(categoria, maxMinutos);
     }
 
     @Override
     public Optional<Taller> buscarMasBaratoParaGrupo(int participantes, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarMasBaratoParaGrupo(participantes, maxMinutos);
     }
 }

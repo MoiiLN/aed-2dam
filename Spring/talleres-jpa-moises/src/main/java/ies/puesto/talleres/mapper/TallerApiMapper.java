@@ -2,8 +2,12 @@ package ies.puesto.talleres.mapper;
 
 import ies.puesto.talleres.api.TallerRequest;
 import ies.puesto.talleres.api.TallerResponse;
+import ies.puesto.talleres.entity.TallerEntity;
 import ies.puesto.talleres.model.DatosTaller;
 import ies.puesto.talleres.model.Taller;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class TallerApiMapper {
     private TallerApiMapper() {
@@ -15,5 +19,13 @@ public final class TallerApiMapper {
 
     public static TallerResponse toApi(Taller taller) {
         throw new UnsupportedOperationException("Pendiente de implementar");
+    }
+
+    public static List<TallerResponse> toResponses(List<Taller> talleres) {
+        List<TallerResponse> talleresResponse = new ArrayList<>();
+        for (Taller taller : talleres) {
+            talleresResponse.add(new TallerResponse(taller.getIdentificador(), taller.getTitulo(), taller.getCategoriaCultural(), taller.getCosteEnCentimos(), taller.getParticipantesMinimos(), taller.getParticipantesMaximos(), taller.getMinutosDeSesion()));
+        }
+        return talleresResponse;
     }
 }

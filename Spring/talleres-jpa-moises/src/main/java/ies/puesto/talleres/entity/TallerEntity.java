@@ -46,6 +46,34 @@ public class TallerEntity {
         throw new UnsupportedOperationException("Pendiente de implementar");
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
+    public void setPrecioCentimos(int precioCentimos) {
+        this.precioCentimos = precioCentimos;
+    }
+
+    public void setMinParticipantes(int minParticipantes) {
+        this.minParticipantes = minParticipantes;
+    }
+
+    public void setMaxParticipantes(int maxParticipantes) {
+        this.maxParticipantes = maxParticipantes;
+    }
+
+    public void setDuracionMinutos(int duracionMinutos) {
+        this.duracionMinutos = duracionMinutos;
+    }
+
     public Long getId() {
         return id;
     }
