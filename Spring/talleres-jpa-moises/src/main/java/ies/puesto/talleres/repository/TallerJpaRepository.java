@@ -57,7 +57,7 @@ public class TallerJpaRepository implements ITallerRepository {
         if (buscarPorId(id).isEmpty()) {
             return false;
         }
-        entidades.deleteById(id);
+        entidades.eliminarPorId(id);
         return true;
     }
 

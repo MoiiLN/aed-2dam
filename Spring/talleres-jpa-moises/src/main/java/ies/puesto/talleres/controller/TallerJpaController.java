@@ -2,10 +2,13 @@ package ies.puesto.talleres.controller;
 
 import ies.puesto.talleres.api.TallerRequest;
 import ies.puesto.talleres.api.TallerResponse;
+import ies.puesto.talleres.entity.TallerEntity;
 import ies.puesto.talleres.mapper.TallerApiMapper;
+import ies.puesto.talleres.model.DatosTaller;
 import ies.puesto.talleres.model.Taller;
 import ies.puesto.talleres.service.ITallerService;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -53,14 +56,26 @@ public class TallerJpaController {
 
     @PostMapping
     public ResponseEntity<TallerResponse> crear(@RequestBody TallerRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        if(false) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        }
+        DatosTaller datosTaller = TallerApiMapper.toDomain(request);
+        Taller taller = service.crear(datosTaller);
+        TallerResponse response = TallerApiMapper.toApi(taller);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<TallerResponse> actualizar(
             @PathVariable("id") long id,
             @RequestBody TallerRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        DatosTaller datos = TallerApiMapper.toDomain(request);
+        Optional<Taller> tallerOptional = service.actualizar(id, datos);
+        if (tallerOptional.isEmpty()) {
+            return ResponseEntity.of(Optional.empty());
+        }
+        TallerResponse response = TallerApiMapper.toApi(tallerOptional.get());
+        return ResponseEntity.of(Optional.of(response));
     }
 
     @DeleteMapping("/{id}")
@@ -89,6 +104,11 @@ public class TallerJpaController {
     public ResponseEntity<TallerResponse> buscarMasBaratoParaGrupo(
             @RequestParam("participantes") int participantes,
             @RequestParam("maxMinutos") int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        Optional<Taller> optionalTaller = service.buscarMasBaratoParaGrupo(participantes, maxMinutos);
+        if (optionalTaller.isEmpty()) {
+            return ResponseEntity.of(Optional.empty());
+        }
+        TallerResponse response = TallerApiMapper.toApi(optionalTaller.get());
+        return ResponseEntity.ok(response);
     }
 }
