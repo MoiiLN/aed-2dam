@@ -1,0 +1,109 @@
+-------------------------------------------------------------------------------
+Test set: ies.puesto.talleres.repository.TallerJpaRepositoryTest
+-------------------------------------------------------------------------------
+Tests run: 12, Failures: 3, Errors: 3, Skipped: 0, Time elapsed: 0.689 s <<< FAILURE! -- in ies.puesto.talleres.repository.TallerJpaRepositoryTest
+ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeEliminarSoloElTallerIndicadoYDevolverFalseAlRepetir -- Time elapsed: 0.054 s <<< ERROR!
+org.springframework.dao.InvalidDataAccessApiUsageException: Executing an update/delete query
+	at org.springframework.orm.jpa.EntityManagerFactoryUtils.convertJpaAccessExceptionIfPossible(EntityManagerFactoryUtils.java:400)
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:246)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:560)
+	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
+	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:343)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:160)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:136)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
+	at jdk.proxy2/jdk.proxy2.$Proxy168.eliminarPorId(Unknown Source)
+	at ies.puesto.talleres.repository.TallerJpaRepository.eliminar(TallerJpaRepository.java:61)
+	at ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeEliminarSoloElTallerIndicadoYDevolverFalseAlRepetir(TallerJpaRepositoryTest.java:112)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+Caused by: jakarta.persistence.TransactionRequiredException: Executing an update/delete query
+	at org.hibernate.internal.AbstractSharedSessionContract.checkTransactionNeededForUpdateOperation(AbstractSharedSessionContract.java:560)
+	at org.hibernate.query.sqm.internal.QuerySqmImpl.executeUpdate(QuerySqmImpl.java:489)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at org.springframework.orm.jpa.SharedEntityManagerCreator$DeferredQueryInvocationHandler.invoke(SharedEntityManagerCreator.java:419)
+	at jdk.proxy2/jdk.proxy2.$Proxy192.executeUpdate(Unknown Source)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$ModifyingExecution.doExecute(JpaQueryExecution.java:267)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:93)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:152)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:140)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:170)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:170)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:149)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	... 10 more
+
+ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeActualizarLosSeisCamposSinCambiarElId -- Time elapsed: 0.007 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "java.lang.Long.longValue()" because the return value of "ies.puesto.talleres.entity.TallerEntity.getId()" is null
+	at ies.puesto.talleres.mapper.TallerEntityMapper.toDomain(TallerEntityMapper.java:20)
+	at ies.puesto.talleres.repository.TallerJpaRepository.actualizar(TallerJpaRepository.java:52)
+	at ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeActualizarLosSeisCamposSinCambiarElId(TallerJpaRepositoryTest.java:94)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeBuscarFragmentosLiteralesConMayusculasYTildes -- Time elapsed: 0.015 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  [1L, 2L, 5L, 8L]
+but could not find the following elements:
+  [1L, 2L, 5L, 8L]
+
+	at ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeBuscarFragmentosLiteralesConMayusculasYTildes(TallerJpaRepositoryTest.java:124)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeTratarPorcentajeYGuionBajoComoLiterales -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  [21L]
+but could not find the following elements:
+  [21L]
+
+	at ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeTratarPorcentajeYGuionBajoComoLiterales(TallerJpaRepositoryTest.java:138)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeIncluirElLimiteDeDuracionYDesempatarPorId -- Time elapsed: 0.011 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  [1L, 2L, 5L, 8L, 10L, 21L]
+to contain exactly (and in same order):
+  [5L, 2L, 8L, 10L, 1L]
+but some elements were not expected:
+  [21L]
+
+	at ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeIncluirElLimiteDeDuracionYDesempatarPorId(TallerJpaRepositoryTest.java:150)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeAceptarLosLimitesExactosYDevolverVacioSinCandidatos -- Time elapsed: 0.009 s <<< ERROR!
+java.util.NoSuchElementException
+	at java.base/java.util.ArrayList.getFirst(ArrayList.java:440)
+	at ies.puesto.talleres.repository.TallerJpaRepository.buscarMasBaratoParaGrupo(TallerJpaRepository.java:78)
+	at ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeAceptarLosLimitesExactosYDevolverVacioSinCandidatos(TallerJpaRepositoryTest.java:168)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+

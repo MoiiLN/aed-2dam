@@ -5,7 +5,7 @@ import ies.puesto.talleres.mapper.TallerEntityMapper;
 import ies.puesto.talleres.model.DatosTaller;
 import ies.puesto.talleres.model.Taller;
 import org.springframework.stereotype.Repository;
-
+import org.springframework.data.domain.PageRequest;
 import java.util.List;
 import java.util.Optional;
 
@@ -73,6 +73,15 @@ public class TallerJpaRepository implements ITallerRepository {
 
     @Override
     public Optional<Taller> buscarMasBaratoParaGrupo(int participantes, int maxMinutos) {
-        return Optional.of(TallerEntityMapper.toDomain(entidades.buscarMasBaratoParaGrupo(participantes, maxMinutos).get()));
+        List<TallerEntity> candidatos = entidades.buscarCandidatosParaGrupo(
+                participantes,
+                maxMinutos,
+                PageRequest.of(0, 1)
+        );
+        if (candidatos.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(TallerEntityMapper.toDomain(candidatos.get(0)));
     }
 }

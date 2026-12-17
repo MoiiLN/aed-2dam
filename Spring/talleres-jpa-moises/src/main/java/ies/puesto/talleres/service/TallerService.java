@@ -31,7 +31,8 @@ public class TallerService implements ITallerService {
 
     @Override
     public Taller crear(DatosTaller datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        long id = repository.crear(datos);
+        return new Taller(id, datos.nombreSolicitado(), datos.categoriaSolicitada(), datos.precioSolicitado(), datos.minParticipantesSolicitado(), datos.maxParticipantesSolicitado(), datos.duracionSolicitada());
     }
 
     @Override

@@ -14,11 +14,11 @@ public final class TallerApiMapper {
     }
 
     public static DatosTaller toDomain(TallerRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new DatosTaller(request.nombre(), request.categoria(), request.precioCentimos(), request.minParticipantes(), request.maxParticipantes(), request.duracionMinutos());
     }
 
     public static TallerResponse toApi(Taller taller) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new TallerResponse(taller.getIdentificador(), taller.getTitulo(), taller.getCategoriaCultural(), taller.getCosteEnCentimos(), taller.getParticipantesMinimos(), taller.getParticipantesMaximos(), taller.getMinutosDeSesion());
     }
 
     public static List<TallerResponse> toResponses(List<Taller> talleres) {
