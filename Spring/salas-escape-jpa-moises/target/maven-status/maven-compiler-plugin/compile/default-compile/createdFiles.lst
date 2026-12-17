@@ -9,7 +9,7 @@ ies/puesto/salas/SalasApplication.class
 ies/puesto/salas/repository/SalaJpaRepository.class
 ies/puesto/salas/model/Sala.class
 ies/puesto/salas/repository/ISalaRepository.class
+ies/puesto/salas/service/ISalaService.class
 ies/puesto/salas/mapper/SalaApiMapper.class
 ies/puesto/salas/model/DatosSala.class
-ies/puesto/salas/service/ISalaService.class
 ies/puesto/salas/api/SalaRequest.class

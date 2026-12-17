@@ -8,6 +8,6 @@ public final class SalaDominioMapper {
     }
 
     public static Sala aSala(long id, DatosSala datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new Sala(id, datos.nombreSolicitado(), datos.tematicaSolicitada(), datos.precioSolicitado(), datos.minJugadoresSolicitado(), datos.maxJugadoresSolicitado(), datos.duracionSolicitada());
     }
 }

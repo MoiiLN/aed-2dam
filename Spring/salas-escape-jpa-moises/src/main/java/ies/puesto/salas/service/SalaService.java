@@ -4,57 +4,59 @@ import ies.puesto.salas.model.DatosSala;
 import ies.puesto.salas.model.Sala;
 import ies.puesto.salas.repository.ISalaRepository;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
-@Service
+@Service("salasJpaService")
 public class SalaService implements ISalaService {
 
     private final ISalaRepository repository;
 
-    public SalaService(ISalaRepository repository) {
+    public SalaService(@Qualifier("salasJpaRepository") ISalaRepository repository) {
         this.repository = repository;
     }
 
     @Override
     public List<Sala> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.listar();
     }
 
     @Override
     public Optional<Sala> buscarPorId(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarPorId(id);
     }
 
     @Override
     public Sala crear(DatosSala datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        long id = repository.crear(datos);
+        return new Sala(id, datos.nombreSolicitado(), datos.tematicaSolicitada(), datos.precioSolicitado(), datos.minJugadoresSolicitado(), datos.maxJugadoresSolicitado(), datos.duracionSolicitada());
     }
 
     @Override
     public Optional<Sala> actualizar(long id, DatosSala datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.actualizar(id, datos);
     }
 
     @Override
     public boolean eliminar(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.eliminar(id);
     }
 
     @Override
     public List<Sala> buscarPorNombre(String texto) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarPorNombre(texto);
     }
 
     @Override
     public List<Sala> buscarPorTematicaYDuracion(String tematica, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarPorTematicaYDuracion(tematica, maxMinutos);
     }
 
     @Override
     public Optional<Sala> buscarMasBarataParaGrupo(int jugadores, int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return repository.buscarMasBarataParaGrupo(jugadores, maxMinutos);
     }
 }

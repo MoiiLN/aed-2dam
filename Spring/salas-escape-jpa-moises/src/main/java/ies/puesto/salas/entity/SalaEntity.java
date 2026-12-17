@@ -1,19 +1,32 @@
 package ies.puesto.salas.entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "salas")
 public class SalaEntity {
 
+    @Column(name = "id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id // jakarta.persistence ! spring
     private Long id;
 
+    @Column(name = "nombre")
     private String nombre;
 
+    @Column(name = "tematica")
     private String tematica;
 
+    @Column(name = "precio_centimos")
     private int precioCentimos;
 
+    @Column(name = "min_jugadores")
     private int minJugadores;
 
+    @Column(name = "max_jugadores")
     private int maxJugadores;
 
+    @Column(name = "duracion_minutos")
     private int duracionMinutos;
 
     protected SalaEntity() {
@@ -35,30 +48,58 @@ public class SalaEntity {
     }
 
     public Long getId() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return id;
     }
 
     public String getNombre() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return nombre;
     }
 
     public String getTematica() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return tematica;
     }
 
     public int getPrecioCentimos() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return precioCentimos;
     }
 
     public int getMinJugadores() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return minJugadores;
     }
 
     public int getMaxJugadores() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return maxJugadores;
     }
 
     public int getDuracionMinutos() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return duracionMinutos;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setTematica(String tematica) {
+        this.tematica = tematica;
+    }
+
+    public void setPrecioCentimos(int precioCentimos) {
+        this.precioCentimos = precioCentimos;
+    }
+
+    public void setMinJugadores(int minJugadores) {
+        this.minJugadores = minJugadores;
+    }
+
+    public void setMaxJugadores(int maxJugadores) {
+        this.maxJugadores = maxJugadores;
+    }
+
+    public void setDuracionMinutos(int duracionMinutos) {
+        this.duracionMinutos = duracionMinutos;
     }
 }

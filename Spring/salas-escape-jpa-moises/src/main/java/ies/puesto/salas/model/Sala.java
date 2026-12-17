@@ -27,30 +27,30 @@ public class Sala {
     }
 
     public long getIdentificador() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return identificador;
     }
 
     public String getTitulo() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return titulo;
     }
 
     public String getTematicaDeEscape() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return tematicaDeEscape;
     }
 
     public int getCosteEnCentimos() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return costeEnCentimos;
     }
 
     public int getJugadoresMinimos() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return jugadoresMinimos;
     }
 
     public int getJugadoresMaximos() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return jugadoresMaximos;
     }
 
     public int getMinutosDeJuego() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return minutosDeJuego;
     }
 }

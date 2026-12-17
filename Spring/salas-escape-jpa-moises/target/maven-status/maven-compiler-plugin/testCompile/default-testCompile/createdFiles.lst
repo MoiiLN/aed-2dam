@@ -1,6 +1,6 @@
 ies/puesto/salas/mapper/SalaApiMapperTest.class
-ies/puesto/salas/soporte/SalasPrueba.class
 ies/puesto/salas/controller/SalaJpaControllerTest.class
+ies/puesto/salas/soporte/SalasPrueba.class
 ies/puesto/salas/repository/SalaJpaRepositoryTest.class
 ies/puesto/salas/mapper/SalaEntityMapperTest.class
 ies/puesto/salas/SalasApiTest.class
